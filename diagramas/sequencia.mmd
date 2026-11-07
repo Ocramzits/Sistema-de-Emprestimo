@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor Solicitante
+    participant API as API REST
+    participant Service as EmprestimoService
+    participant DB as Base de Dados
+    actor Proprietario
+
+    Solicitante->>API: POST /emprestimos (itemId, datas)
+    API->>Service: criarSolicitacao()
+    Service->>DB: BEGIN TRANSACTION
+    Service->>DB: SELECT FOR UPDATE (Lock Pessimista)
+    
+    alt Item indisponível
+        Service-->>API: Exceção
+        API-->>Solicitante: 400 Bad Request
+    else Item disponível
+        Service->>DB: INSERT INTO Emprestimo (Estado: SOLICITADO)
+        Service->>DB: COMMIT TRANSACTION
+        Service-->>API: Empréstimo Criado
+        API-->>Solicitante: 201 Created
+    end
+
+    Proprietario->>API: PUT /emprestimos/{id}/aprovar
+    API->>Service: aprovarSolicitacao()
+    Service->>Service: fsm.aprovar()
+    Service->>DB: UPDATE Emprestimo (Estado: APROVADO)
+    Service-->>API: Sucesso
+    API-->>Proprietario: 200 OK

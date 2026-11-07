@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph Cliente [Nó do Cliente]
+        SPA[Navegador Web / Mobile - SPA]
+    end
+
+    subgraph ServidorApp [Servidor de Aplicação Docker]
+        API[API Backend - Contentor REST]
+    end
+
+    subgraph ServidorDB [Servidor de Base de Dados Docker]
+        DB[(PostgreSQL - Contentor DB)]
+    end
+
+    SPA <-->|HTTPS / JSON| API
+    API <-->|TCP/IP - Porta 5432| DB
