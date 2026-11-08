@@ -9,15 +9,12 @@ Contém funções utilitárias para:
 
 from datetime import datetime, timedelta, timezone
 
+import bcrypt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 
 from app.core.config import settings
-
-# Contexto de criptografia para senhas (bcrypt)
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # Esquema OAuth2 com endpoint de login
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -25,12 +22,14 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 def hash_senha(senha: str) -> str:
     """Gera o hash bcrypt de uma senha em texto puro."""
-    return pwd_context.hash(senha)
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(senha.encode("utf-8"), salt).decode("utf-8")
 
 
 def verificar_senha(senha_pura: str, senha_hash: str) -> bool:
     """Verifica se uma senha em texto puro corresponde ao hash armazenado."""
-    return pwd_context.verify(senha_pura, senha_hash)
+    return bcrypt.checkpw(senha_pura.encode("utf-8"), senha_hash.encode("utf-8"))
+
 
 
 def criar_token_acesso(dados: dict, expira_em: timedelta | None = None) -> str:
