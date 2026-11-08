@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.core.database import Base, engine
-from app.routers import auth, avaliacoes, emprestimos, itens
+from app.routers import auth, avaliacoes, emprestimos, itens, notificacoes, usuarios
 
 
 @asynccontextmanager
@@ -43,9 +43,12 @@ app = FastAPI(
 
 # Registrar routers
 app.include_router(auth.router)
+app.include_router(usuarios.router)
 app.include_router(itens.router)
 app.include_router(emprestimos.router)
 app.include_router(avaliacoes.router)
+app.include_router(notificacoes.router)
+
 
 
 
