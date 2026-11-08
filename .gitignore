@@ -22,3 +22,10 @@ demandas.md
 
 # Diretórios de IDE
 .idea/
+
+# Cobertura de testes
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
