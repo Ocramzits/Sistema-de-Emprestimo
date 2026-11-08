@@ -1,8 +1,24 @@
 # venv
-venv/*
+venv/
 
 # __pycache__
 __pycache__/
+*.pyc
 
 # .vscode
 .vscode/
+
+# relatorio
+relatorio/*
+
+# demandas
+demandas.md
+
+# Variáveis de ambiente
+.env
+
+# Banco de dados local
+*.db
+
+# Diretórios de IDE
+.idea/
