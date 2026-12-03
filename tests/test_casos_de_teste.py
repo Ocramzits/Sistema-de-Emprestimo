@@ -1,7 +1,5 @@
 """
 Suíte de Testes Automatizados dos Casos de Teste Oficiais (CT01 a CT08).
-
-Verifica a conformidade rigorosa com a Tabela de Casos de Teste (Seção 10 do demandas.md).
 """
 
 import pytest
